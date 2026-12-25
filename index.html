@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vatsal Porwal — AI Engineer &amp; Data Analyst</title>
+  <meta name="description"
+    content="Portfolio of Vatsal Porwal, AI Engineer &amp; Data Analyst building production LLM &amp; multi-agent systems, automated data pipelines, and analytical dashboards." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Mrs+Saint+Delafield&display=swap"
+    rel="stylesheet" />
+
+  <!-- Pre-paint guard: hide page before JS runs so finished content never flashes -->
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var noBuild = params.has('nobuild');
+      var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!noBuild && !reduced) {
+        document.documentElement.classList.add('building-init');
+      } else {
+        document.documentElement.classList.add('build-skipped');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Design-tool fixed rulers -->
+  <div class="ruler ruler-top" id="rulerTop" aria-hidden="true"></div>
+  <div class="ruler ruler-left" id="rulerLeft" aria-hidden="true"></div>
+  <div class="ruler-corner" id="rulerCorner" aria-hidden="true">+</div>
+
+  <!-- Scattered registration marks (fade out early) -->
+  <div class="reg-marks" id="regMarks" aria-hidden="true">
+    <span class="reg-mark" style="top:14%;left:18%">+</span>
+    <span class="reg-mark" style="top:28%;left:82%">+</span>
+    <span class="reg-mark" style="top:46%;left:9%">+</span>
+    <span class="reg-mark" style="top:62%;left:91%">+</span>
+    <span class="reg-mark" style="top:77%;left:26%">+</span>
+    <span class="reg-mark" style="top:86%;left:74%">+</span>
+    <span class="reg-mark" style="top:38%;left:52%">+</span>
+  </div>
+
+  <!-- Agent cursor overlay (absolute in document coordinates so it scrolls with page) -->
+  <div class="agent-overlay" id="agentOverlay" aria-hidden="true"></div>
+
+  <!-- 1. STICKY BLURRED HEADER -->
+  <header class="site-header b" id="siteHeader" data-b-kind="container">
+    <div class="header-inner">
+      <a href="#hero" class="logo" aria-label="Vatsal Porwal Home">VATSAL<span class="accent-dot">.</span></a>
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a href="#work" class="nav-link">Work</a>
+        <a href="#credentials" class="nav-link">Credentials</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#journey" class="nav-link">Journey</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <span class="status-pill"><span class="pulse-dot"></span>Open for work</span>
+        <a href="#contact" class="btn btn-outline btn-sm">Let's talk</a>
+      </div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#work" class="nav-link">Work</a>
+      <a href="#credentials" class="nav-link">Credentials</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#journey" class="nav-link">Journey</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <!-- 2. HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <!-- Giant background word spanning full width -->
+      <div class="hero-bg-word" id="heroBgWord" aria-hidden="true">
+        <span>P</span><span>O</span><span>R</span><span>T</span><span>F</span><span>O</span><span>L</span><span>I</span><span>O</span>
+      </div>
+
+      <!-- Portrait photo with radial mask & red rim glow -->
+      <div class="hero-portrait-wrap b" data-b-kind="visual" aria-label="Portrait of Vatsal Porwal">
+        <div class="hero-portrait">
+          <img src="assets/portrait.jpg" alt="Vatsal Porwal — AI Engineer and Data Analyst" class="portrait-img" />
+        </div>
+      </div>
+
+      <div class="container hero-grid">
+        <!-- Left column -->
+        <div class="hero-left">
+          <p class="eyebrow">GREATER NOIDA, INDIA</p>
+          <p class="script-greeting">Hello, I'm</p>
+          <h1 class="hero-name">VATSAL<br />PORWAL<span class="red">.</span></h1>
+          <p class="hero-role">AI ENGINEER &amp; DATA ANALYST</p>
+          <p class="hero-bio">
+            Building production LLM &amp; multi-agent systems, automated data pipelines, and dashboards that turn raw
+            data into decisions.
+          </p>
+          <div class="hero-cta-row">
+            <a href="https://github.com/vatsalporwal68" target="_blank" rel="noopener noreferrer"
+              class="btn btn-primary">
+              <span>View GitHub</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
+            </a>
+            <span class="hero-location">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+              Greater Noida, UP
+            </span>
+          </div>
+        </div>
+
+        <!-- Right column -->
+        <div class="hero-right">
+          <div class="availability-chip b" data-b-kind="container">
+            <span class="pulse-dot"></span>
+            <span>available for AI/ML, Data &amp; SDE roles</span>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item b" data-b-kind="container">
+              <span class="stat-value" data-count="4" data-suffix="+">4+</span>
+              <span class="stat-label">Featured projects</span>
+            </div>
+            <div class="stat-item b" data-b-kind="container">
+              <span class="stat-value" data-count="1" data-suffix="+">1+</span>
+              <span class="stat-label">Data leadership role</span>
+            </div>
+            <div class="stat-item b" data-b-kind="container">
+              <span class="stat-value stat-text">SQL</span>
+              <span class="stat-label">Advanced Certified</span>
+            </div>
+          </div>
+
+          <div class="hero-right-cta">
+            <a href="assets/Vatsal_Porwal_Resume.pdf" download class="btn btn-outline" id="downloadCvBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download CV</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WORK -->
+    <section class="section work-section" id="work">
+      <div class="container">
+        <!-- Live architecture demo row -->
+        <div class="demo-bar b" data-b-kind="container" id="openDemoBtn" role="button" tabindex="0"
+          aria-label="Open live architecture demo modal">
+          <div class="demo-bar-left">
+            <span class="demo-tag"><span class="pulse-dot"></span>LIVE</span>
+            <span class="demo-title">Live architecture demo</span>
+            <span class="demo-sub">Inspect PITWALL, Multi-Agent Swarm &amp; dbt/Snowflake system topologies</span>
+          </div>
+          <span class="demo-cta">Launch Inspector <span>↗</span></span>
+        </div>
+
+        <div class="section-head work-head">
+          <div>
+            <p class="kicker">01 / Selected work</p>
+            <h2 class="section-title">WORK THAT <span class="red">SHIPS.</span></h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
+            <button type="button" class="filter-tab is-active" data-filter="all" role="tab"
+              aria-selected="true">All</button>
+            <button type="button" class="filter-tab" data-filter="ai" role="tab" aria-selected="false">AI &amp;
+              Full-Stack</button>
+            <button type="button" class="filter-tab" data-filter="data" role="tab" aria-selected="false">Data
+              Pipelines</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <!-- 01 PITWALL -->
+          <a href="https://github.com/vatsalporwal68/PITWALL" target="_blank" rel="noopener noreferrer"
+            class="project-card b" data-b-kind="container" data-category="ai">
+            <div class="project-visual pv-pitwall b" data-b-kind="visual">
+              <div class="pv-chrome"><span></span><span></span><span></span><em>fastapi://uvicorn</em></div>
+              <div class="pv-telemetry">
+                <div class="pv-bars">
+                  <i style="height:36%"></i><i style="height:58%"></i><i style="height:82%" class="hot"></i><i
+                    style="height:66%"></i><i style="height:94%" class="hot"></i><i style="height:72%"></i><i
+                    style="height:50%"></i><i style="height:88%" class="hot"></i>
+                </div>
+                <div class="pv-meta-row"><span>API 12ms</span><span>NEXT.JS SSR</span></div>
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">01</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="project-title">PITWALL</h3>
+              <p class="project-desc">Full-stack application pairing a FastAPI (<code>uvicorn</code>) backend with a
+                Next.js frontend.</p>
+              <div class="project-meta">
+                <span>FastAPI</span><span>Next.js</span><span>Full-Stack</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 02 multi-agent-swarm-simulator -->
+          <a href="https://github.com/vatsalporwal68/multi-agent-swarm-simulator" target="_blank"
+            rel="noopener noreferrer" class="project-card b" data-b-kind="container" data-category="ai">
+            <div class="project-visual pv-swarm b" data-b-kind="visual">
+              <div class="pv-chrome"><span></span><span></span><span></span><em>swarm.py --agents 30</em></div>
+              <svg viewBox="0 0 320 150" class="pv-svg" aria-hidden="true">
+                <g stroke="rgba(229,34,45,0.45)" stroke-width="1">
+                  <line x1="60" y1="78" x2="132" y2="42" />
+                  <line x1="60" y1="78" x2="140" y2="112" />
+                  <line x1="132" y1="42" x2="218" y2="54" />
+                  <line x1="140" y1="112" x2="218" y2="54" />
+                  <line x1="140" y1="112" x2="254" y2="106" />
+                  <line x1="218" y1="54" x2="254" y2="106" />
+                </g>
+                <g fill="#f4f1ec">
+                  <circle cx="60" cy="78" r="7" fill="#e5222d" />
+                  <circle cx="132" cy="42" r="5" />
+                  <circle cx="140" cy="112" r="5" />
+                  <circle cx="218" cy="54" r="6" fill="#e5222d" />
+                  <circle cx="254" cy="106" r="5" />
+                </g>
+                <circle cx="60" cy="78" r="14" fill="none" stroke="rgba(229,34,45,0.35)" />
+                <circle cx="218" cy="54" r="14" fill="none" stroke="rgba(229,34,45,0.35)" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">02</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="project-title">multi-agent-swarm-simulator</h3>
+              <p class="project-desc">Multi-agent simulation framework engineered in Python for emergent coordination
+                and behavior testing.</p>
+              <div class="project-meta">
+                <span>Python</span><span>Multi-Agent</span><span>Simulation</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 03 dbt-snowflake-data-pipeline -->
+          <a href="https://github.com/vatsalporwal68/dbt-snowflake-data-pipeline" target="_blank"
+            rel="noopener noreferrer" class="project-card b" data-b-kind="container" data-category="data">
+            <div class="project-visual pv-dbt b" data-b-kind="visual">
+              <div class="pv-chrome"><span></span><span></span><span></span><em>dbt run --target prod</em></div>
+              <div class="pv-dag">
+                <div class="dag-node">RAW</div>
+                <span class="dag-line">→</span>
+                <div class="dag-node mid">STG</div>
+                <span class="dag-line">→</span>
+                <div class="dag-node hot">MARTS</div>
+              </div>
+              <div class="pv-sql">SELECT * FROM analytics.fct_metrics;</div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">03</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="project-title">dbt-snowflake-data-pipeline</h3>
+              <p class="project-desc">End-to-end cloud data warehouse and automated transformation pipeline using dbt
+                &amp; Snowflake.</p>
+              <div class="project-meta">
+                <span>dbt</span><span>Snowflake</span><span>SQL</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 04 Python_Data_Analytics_Project -->
+          <a href="https://github.com/vatsalporwal68/Python_Data_Analytics_Project" target="_blank"
+            rel="noopener noreferrer" class="project-card b" data-b-kind="container" data-category="data">
+            <div class="project-visual pv-analytics b" data-b-kind="visual">
+              <div class="pv-chrome"><span></span><span></span><span></span><em>eda_notebook.ipynb</em></div>
+              <svg viewBox="0 0 320 150" class="pv-svg" aria-hidden="true">
+                <path d="M24 120 L296 120" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+                <path d="M24 110 C68 96, 86 58, 128 68 C170 78, 198 30, 242 42 C268 49, 282 28, 296 22" fill="none"
+                  stroke="#e5222d" stroke-width="2.5" />
+                <path d="M24 118 C72 110, 102 88, 148 92 C192 96, 224 68, 296 60" fill="none"
+                  stroke="rgba(244,241,236,0.35)" stroke-width="1.5" stroke-dasharray="4 4" />
+                <circle cx="128" cy="68" r="4" fill="#f4f1ec" />
+                <circle cx="242" cy="42" r="4" fill="#e5222d" />
+              </svg>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">04</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="project-title">Python_Data_Analytics_Project</h3>
+              <p class="project-desc">Data cleaning, exploratory data analysis, and visualization workflow built in
+                Python.</p>
+              <div class="project-meta">
+                <span>Python</span><span>EDA</span><span>Visualization</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 05 finsight -->
+          <a href="https://github.com/vatsalporwal68/finsight" target="_blank" rel="noopener noreferrer"
+            class="project-card b" data-b-kind="container" data-category="data">
+            <div class="project-visual pv-finsight b" data-b-kind="visual">
+              <div class="pv-chrome"><span></span><span></span><span></span><em>finsight.ai/feed</em></div>
+              <div class="pv-candles">
+                <i style="--h:42%;--b:24%" class="up"></i>
+                <i style="--h:28%;--b:34%" class="dn"></i>
+                <i style="--h:52%;--b:28%" class="up"></i>
+                <i style="--h:64%;--b:20%" class="up"></i>
+                <i style="--h:36%;--b:42%" class="dn"></i>
+                <i style="--h:70%;--b:24%" class="up"></i>
+                <i style="--h:58%;--b:30%" class="up"></i>
+              </div>
+              <div class="pv-ticker"><span>SIGNAL</span><strong class="red">+14.2%</strong></div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">05</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="project-title">finsight</h3>
+              <p class="project-desc">Financial data and AI analytics repository combining structured metrics with
+                insight generation.</p>
+              <div class="project-meta">
+                <span>FinTech</span><span>AI Analytics</span><span>Data</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- 06 LLM Workflow Project -->
+          <a href="https://github.com/vatsalporwal68" target="_blank" rel="noopener noreferrer" class="project-card b"
+            data-b-kind="container" data-category="ai">
+            <div class="project-visual pv-llm b" data-b-kind="visual">
+              <div class="pv-chrome"><span></span><span></span><span></span><em>workflow.prompt</em></div>
+              <div class="pv-prompt-box">
+                <span class="tok-sys">[SYSTEM]</span> structured_json = true<br />
+                <span class="tok-usr">[PROMPT]</span> extract_entities(ctx)<br />
+                <span class="tok-out">[OUTPUT]</span> &#123; "confidence": 0.96 &#125;
+              </div>
+            </div>
+            <div class="project-body">
+              <div class="project-top">
+                <span class="project-num">06</span>
+                <span class="project-arrow" aria-hidden="true">↗</span>
+              </div>
+              <h3 class="project-title">LLM Workflow Project</h3>
+              <p class="project-desc">Practical LLM application built using free-tier models, structured prompts, and
+                clean architecture.</p>
+              <div class="project-meta">
+                <span>LLMs</span><span>Prompts</span><span>Architecture</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Subtle monochrome tech wordmarks -->
+        <div class="wordmark-strip b" data-b-kind="container" aria-label="Technologies and platforms">
+          <span>PYTHON</span>
+          <span>SQL</span>
+          <span>FASTAPI</span>
+          <span>NEXT.JS</span>
+          <span>DBT</span>
+          <span>SNOWFLAKE</span>
+          <span>POWER BI</span>
+          <span>VERCEL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CREDENTIALS & RECOGNITION -->
+    <section class="section credentials-section" id="credentials">
+      <div class="container credentials-grid">
+        <div class="credentials-left">
+          <p class="kicker">02 / Credentials &amp; Recognition</p>
+          <h2 class="section-title">THE DATA.<br /><span class="red">THE INTELLIGENCE.</span></h2>
+
+          <div class="laurel-badge b" data-b-kind="visual" aria-label="SQL Advanced Certified badge">
+            <svg viewBox="0 0 280 120" class="laurel-svg" aria-hidden="true">
+              <!-- Left laurel branch -->
+              <g fill="none" stroke="#e5222d" stroke-width="2" stroke-linecap="round">
+                <path d="M78 102 C44 88 32 54 48 22" />
+                <path d="M58 88 L40 82 M51 74 L32 68 M46 58 L28 52 M46 42 L31 36 M52 28 L42 18" />
+                <path d="M62 84 L70 72 M54 68 L64 56 M49 52 L60 42 M49 38 L61 30" />
+              </g>
+              <!-- Right laurel branch -->
+              <g fill="none" stroke="#e5222d" stroke-width="2" stroke-linecap="round">
+                <path d="M202 102 C236 88 248 54 232 22" />
+                <path d="M222 88 L240 82 M229 74 L248 68 M234 58 L252 52 M234 42 L249 36 M228 28 L238 18" />
+                <path d="M218 84 L210 72 M226 68 L216 56 M231 52 L220 42 M231 38 L219 30" />
+              </g>
+            </svg>
+            <div class="laurel-center">
+              <span class="laurel-big">SQL</span>
+              <span class="laurel-sub">ADVANCED CERTIFIED</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="credentials-right">
+          <ol class="cred-list">
+            <li class="cred-item b" data-b-kind="container">
+              <span class="cred-year">CERT</span>
+              <div class="cred-info">
+                <h3>HackerRank SQL (Advanced) Certification</h3>
+                <p>Verified mastery of complex window functions, CTEs, query optimization, and analytical SQL modeling.
+                </p>
+              </div>
+              <span class="cred-idx">01</span>
+            </li>
+            <li class="cred-item b" data-b-kind="container">
+              <span class="cred-year">LEAD</span>
+              <div class="cred-info">
+                <h3>Chief Data Executive — BillionEdge Technologies</h3>
+                <p>Led automated Python &amp; SQL data pipeline engineering and delivered Power BI executive dashboards.
+                </p>
+              </div>
+              <span class="cred-idx">02</span>
+            </li>
+            <li class="cred-item b" data-b-kind="container">
+              <span class="cred-year">HACK</span>
+              <div class="cred-info">
+                <h3>Adobe University Hackathon Participant</h3>
+                <p>Rapidly prototyped AI-driven user workflows under competitive hackathon constraints.</p>
+              </div>
+              <span class="cred-idx">03</span>
+            </li>
+            <li class="cred-item b" data-b-kind="container">
+              <span class="cred-year">COMP</span>
+              <div class="cred-info">
+                <h3>Infosys HackWithInfy Participant</h3>
+                <p>Competed in algorithmic problem solving and scalable engineering challenges at national scale.</p>
+              </div>
+              <span class="cred-idx">04</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. FROM RAW. TO REAL. (Before / After Slider) -->
+    <section class="section compare-section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">03 / Pipeline Transformation</p>
+            <h2 class="section-title">FROM RAW. <span class="red">TO REAL.</span></h2>
+          </div>
+          <p class="section-note">Drag the handle to compare raw ingested chaos against structured production
+            intelligence.</p>
+        </div>
+
+        <div class="compare-frame b" id="compareFrame" data-b-kind="visual"
+          aria-label="Before and after data pipeline comparison slider">
+          <!-- RIGHT (After / Production) -->
+          <div class="compare-layer compare-after">
+            <div class="compare-badge badge-right">PRODUCTION // REAL</div>
+            <div class="real-ui">
+              <div class="real-header">
+                <div>
+                  <span class="real-eyebrow">SNOWFLAKE + DBT MARTS</span>
+                  <h3>Executive Intelligence Layer</h3>
+                </div>
+                <span class="real-status">● SLA 99.98%</span>
+              </div>
+              <div class="real-kpis">
+                <div class="real-kpi"><span>Latency</span><strong>12 ms</strong></div>
+                <div class="real-kpi"><span>Freshness</span><strong>&lt; 2 min</strong></div>
+                <div class="real-kpi"><span>LLM Confidence</span><strong>96.4%</strong></div>
+                <div class="real-kpi"><span>Rows Clean</span><strong>100%</strong></div>
+              </div>
+              <div class="real-chart">
+                <div class="rc-bar" style="height:34%"></div>
+                <div class="rc-bar" style="height:52%"></div>
+                <div class="rc-bar" style="height:44%"></div>
+                <div class="rc-bar hot" style="height:78%"></div>
+                <div class="rc-bar" style="height:64%"></div>
+                <div class="rc-bar hot" style="height:92%"></div>
+                <div class="rc-bar" style="height:71%"></div>
+                <div class="rc-bar hot" style="height:86%"></div>
+              </div>
+              <div class="real-insight">
+                <span class="insight-tag">LLM INSIGHT</span>
+                <span>Anomaly resolved automatically via dbt schema test &amp; warehouse rollback guard.</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- LEFT (Before / Raw) -->
+          <div class="compare-layer compare-before" id="compareBefore">
+            <div class="compare-badge badge-left">RAW // INGESTED</div>
+            <div class="raw-ui">
+              <div class="raw-grid-bg" aria-hidden="true"></div>
+              <pre class="raw-log"><code># raw_dump_2026_FINAL_v3.csv  [UNINDEXED]
+id,ts,payload,status,amt
+null,17351029,"{broken_json",ERR,"42O.50"
+1042,NaN,"dup_entry_09",??,"-19.0"
+1042,2026-12-25,"dup_entry_09",OK,"19.00"
+# SELECT * FROM logs_temp;  -- full table scan (18.4s)
+WARN: schema_drift detected on col[3] (string != float)
+WARN: missing foreign key user_id -> orphan_rows: 4,812
+{"event":"click","ts":null,"meta":"TRUNCATED...</code></pre>
+            </div>
+          </div>
+
+          <!-- Draggable red round handle -->
+          <div class="compare-divider" id="compareDivider">
+            <button type="button" class="compare-handle" id="compareHandle" role="slider"
+              aria-label="Compare raw versus production view" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50">
+              <span>↔</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ABOUT -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="kicker">04 / About</p>
+            <h2 class="section-title">MORE THAN CODE.<br /><span class="red">IT'S HOW DECISIONS ARE MADE.</span></h2>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <!-- Column 1: Education, skills, tool icons -->
+          <div class="about-col b" data-b-kind="container">
+            <h3 class="about-col-title">Education</h3>
+            <div class="edu-card">
+              <p class="edu-degree">B.Tech in AI &amp; ML</p>
+              <p class="edu-school">Galgotias College of Engineering and Technology, Greater Noida</p>
+            </div>
+
+            <h3 class="about-col-title" style="margin-top:28px;">Core Stack</h3>
+            <div class="chips-wrap">
+              <span class="chip">Python</span>
+              <span class="chip">SQL</span>
+              <span class="chip">LLMs</span>
+              <span class="chip">Multi-Agent Systems</span>
+              <span class="chip">FastAPI</span>
+              <span class="chip">Next.js</span>
+              <span class="chip">dbt</span>
+              <span class="chip">Snowflake</span>
+              <span class="chip">Power BI</span>
+              <span class="chip">Git/GitHub</span>
+              <span class="chip">Vercel</span>
+            </div>
+
+            <div class="tool-icons" aria-label="Tool icons">
+              <span class="tool-ico" title="Python">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3c-3 0-3 2-3 2v2h6v1H7s-4 0-4 4 2 4 2 4h2v-3s0-2 2-2h6s2 0 2-2V5s0-2-5-2z" />
+                  <path d="M12 21c3 0 3-2 3-2v-2H9v-1h8s4 0 4-4-2-4-2-4h-2v3s0 2-2 2H9s-2 0-2 2v4s0 2 5 2z" />
+                </svg>
+              </span>
+              <span class="tool-ico" title="Database / SQL">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <ellipse cx="12" cy="5" rx="8" ry="3" />
+                  <path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                  <path d="M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6" />
+                </svg>
+              </span>
+              <span class="tool-ico" title="API / Terminal">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="4 17 10 11 4 5" />
+                  <line x1="12" y1="19" x2="20" y2="19" />
+                </svg>
+              </span>
+              <span class="tool-ico" title="Analytics / BI">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+              </span>
+              <span class="tool-ico" title="Cloud / Snowflake">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- Column 2: 5-step process timeline -->
+          <div class="about-col b" data-b-kind="container">
+            <h3 class="about-col-title">Engineering Process</h3>
+            <ol class="process-timeline">
+              <li><span class="pt-num">01</span>
+                <div><strong>Ingest &amp; Clean</strong>
+                  <p>Normalize messy CSVs, APIs, and logs into validated schemas.</p>
+                </div>
+              </li>
+              <li><span class="pt-num">02</span>
+                <div><strong>Model &amp; Transform</strong>
+                  <p>Build modular dbt + Snowflake marts with automated tests.</p>
+                </div>
+              </li>
+              <li><span class="pt-num">03</span>
+                <div><strong>Build AI/LLM Layer</strong>
+                  <p>Structured prompts, evaluation loops, and multi-agent logic.</p>
+                </div>
+              </li>
+              <li><span class="pt-num">04</span>
+                <div><strong>Expose via FastAPI</strong>
+                  <p>Low-latency typed endpoints served cleanly with uvicorn.</p>
+                </div>
+              </li>
+              <li><span class="pt-num">05</span>
+                <div><strong>Ship Dashboard/UI</strong>
+                  <p>Next.js interfaces and Power BI views built for action.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Column 3: Red gradient quote card -->
+          <div class="about-col about-quote-card b" data-b-kind="container">
+            <span class="quote-mark" aria-hidden="true">“</span>
+            <p class="quote-text">
+              Turning raw data into production AI systems and board-ready insights.
+            </p>
+            <div class="quote-footer">
+              <span class="signature">Vatsal</span>
+              <span class="quote-caption">AI Engineer &amp; Data Analyst</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. JOURNEY -->
+    <section class="section journey-section" id="journey">
+      <div class="container journey-grid">
+        <div class="journey-main">
+          <p class="kicker">05 / Journey</p>
+          <h2 class="section-title">KEEP BUILDING.<br /><span class="red">KEEP SHIPPING.</span></h2>
+
+          <div class="timeline">
+            <article class="timeline-item b" data-b-kind="container">
+              <span class="tl-dot active"></span>
+              <div class="tl-meta">DATA LEADERSHIP</div>
+              <h3>Chief Data Executive @ BillionEdge Technologies</h3>
+              <p>Engineered automated Python &amp; SQL data pipelines and built Power BI analytical dashboards that
+                turned operational data into clear executive decisions.</p>
+            </article>
+            <article class="timeline-item b" data-b-kind="container">
+              <span class="tl-dot"></span>
+              <div class="tl-meta">UNDERGRADUATE DEGREE</div>
+              <h3>B.Tech AI &amp; ML @ Galgotias College of Engineering and Technology, Greater Noida</h3>
+              <p>Focusing on artificial intelligence, machine learning, data engineering, full-stack systems, and
+                multi-agent architectures.</p>
+            </article>
+          </div>
+        </div>
+
+        <aside class="wins-panel b" data-b-kind="container">
+          <p class="kicker">Side notes</p>
+          <h3 class="wins-title">LITTLE WINS.<br /><span class="red">BIG MEANING.</span></h3>
+          <ul class="wins-list">
+            <li><span class="win-dot"></span>SQL Advanced Certified (HackerRank)</li>
+            <li><span class="win-dot"></span>Full-stack Next.js + FastAPI architecture</li>
+            <li><span class="win-dot"></span>Multi-agent systems engineered in Python</li>
+            <li><span class="win-dot"></span>Independent Music Producer (VATS)</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 8. CONTACT -->
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-left">
+          <p class="kicker">06 / Contact</p>
+          <h2 class="section-title">LET'S WORK<br /><span class="red">TOGETHER.</span></h2>
+
+          <div class="contact-rows">
+            <a href="https://github.com/vatsalporwal68" target="_blank" rel="noopener noreferrer" class="contact-row b"
+              data-b-kind="container">
+              <span class="cr-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                </svg>
+              </span>
+              <div>
+                <span class="cr-label">GitHub</span>
+                <span class="cr-value">github.com/vatsalporwal68</span>
+              </div>
+              <span class="cr-arrow">↗</span>
+            </a>
+
+            <a href="#work" class="contact-row b" data-b-kind="container">
+              <span class="cr-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path
+                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </span>
+              <div>
+                <span class="cr-label">Portfolio / Live Links</span>
+                <span class="cr-value">PITWALL · FinSight · Swarm Simulator</span>
+              </div>
+              <span class="cr-arrow">↗</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/vatsalporwal/" target="_blank"
+              rel="noopener noreferrer" class="contact-row b" data-b-kind="container">
+              <span class="cr-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </span>
+              <div>
+                <span class="cr-label">LinkedIn</span>
+                <span class="cr-value">Connect with Vatsal Porwal</span>
+              </div>
+              <span class="cr-arrow">↗</span>
+            </a>
+
+            <div class="contact-row b" data-b-kind="container">
+              <span class="cr-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+              </span>
+              <div>
+                <span class="cr-label">Location</span>
+                <span class="cr-value">Greater Noida, UP, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Looping muted visual card with animated terminal/node waves -->
+        <div class="contact-visual b" data-b-kind="visual">
+          <canvas id="contactWaveCanvas" class="wave-canvas" aria-hidden="true"></canvas>
+          <div class="cv-overlay">
+            <span class="cv-chip">● READY TO DEPLOY</span>
+            <h3 class="cv-title">MAKE IT <span class="red">SHIP.</span></h3>
+            <button type="button" class="play-action-btn" id="contactActionBtn"
+              aria-label="Open Live Architecture Demo">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer class="site-footer b" data-b-kind="container">
+    <div class="footer-meta container">
+      <span>© 2026 Vatsal Porwal</span>
+      <span>AI Engineer &amp; Data Analyst</span>
+      <a href="#hero">Back to top ↑</a>
+    </div>
+    <div class="footer-wordmark" aria-hidden="true">VATSAL PORWAL</div>
+  </footer>
+
+  <!-- Live Architecture Demo Modal -->
+  <div class="modal-backdrop" id="demoModal" hidden aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="kicker" style="margin-bottom:4px;">Interactive Inspector</span>
+          <h3 id="demoModalTitle" class="modal-title">LIVE ARCHITECTURE <span class="red">DEMO.</span></h3>
+        </div>
+        <button type="button" class="modal-close" id="closeDemoModal" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab is-active" data-arch="pitwall">PITWALL</button>
+        <button type="button" class="modal-tab" data-arch="swarm">Swarm Simulator</button>
+        <button type="button" class="modal-tab" data-arch="dbt">dbt + Snowflake</button>
+      </div>
+      <div class="modal-body" id="demoModalBody"></div>
+    </div>
+  </div>
+
+  <!-- Floating Glassy Control Bar -->
+  <div class="builder-bar" id="builderBar" aria-live="polite">
+    <div class="bar-avatars" id="barAvatars" aria-hidden="true"></div>
+    <div class="bar-info">
+      <span class="bar-status" id="barStatus">Initializing agents...</span>
+      <div class="bar-progress-track">
+        <div class="bar-progress-fill" id="barProgressFill"></div>
+      </div>
+    </div>
+    <div class="bar-controls" id="barControls">
+      <button type="button" class="bar-btn is-active" id="tourBtn" title="Toggle auto-scroll touring">Tour</button>
+      <button type="button" class="bar-btn" id="speedBtn" title="Cycle build speed">1x</button>
+      <button type="button" class="bar-btn" id="pauseBtn" title="Pause or resume build">Pause</button>
+      <button type="button" class="bar-btn" id="skipBtn" title="Skip build animation">Skip</button>
+    </div>
+    <button type="button" class="bar-btn bar-replay" id="replayBtn" hidden>↻ Replay</button>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="builder.js"></script>
+</body>
+
+</html>
